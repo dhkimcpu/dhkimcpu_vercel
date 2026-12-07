@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif KR", Georgia, serif;
+  --font-sans: "Noto Sans KR", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-latin: "DM Sans", "Noto Sans KR", sans-serif;
+
+  --color-canvas: #FAF9F6;
+  --color-stone-soft: #F2F0EC;
+  --color-stone-warm: #F2F0EB;
+  --color-espresso: #292724;
+  --color-charcoal: #1A1918;
+  --color-ink: #1C1917;
+  --color-muted: #6B655E;
+  --color-hairline: #E6E2DA;
+  --color-crimson: #D62828;
+  --color-crimson-hover: #B81F1F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek range slider for the franchise cost calculator */
+input[type="range"].gamsung-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #E5E0D8;
+  outline: none;
+}
+
+input[type="range"].gamsung-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #D62828;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.22);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].gamsung-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].gamsung-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #D62828;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.22);
+  cursor: pointer;
+}
+
+/* Subtle scrollbar hiding for horizontal snap carousels on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
